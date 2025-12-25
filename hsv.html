@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>I Love You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            font-family: Arial;
+            color: white;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.2);
+            padding: 35px;
+            border-radius: 25px;
+        }
+        img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ff2e63;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .love {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="Hrudayama.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <img src="hsv.jpeg">
+    <h1>I Love You ❤️</h1>
+    <p>You mean everything to me 💕</p>
+    <button onclick="goNext()">See Our Memories 📸</button>
+</div>
+
+<script>
+function goNext() {
+    window.location.href = "gallery.html";
+}
+</script>
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "love";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+
+</body>
+</html>

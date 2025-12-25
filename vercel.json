@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "myhsvl",
+  "public": false,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/hsv.html"
+    }
+  ]
+}
